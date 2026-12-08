@@ -30,6 +30,13 @@ namespace Fofanius.Tool.Timeline.EventTrack.Editor
             {
                 EventClip.TriggerInEditMode = EditorGUILayout.Toggle("Trigger in Edit Mode", EventClip.TriggerInEditMode);
                 EventClip.NotifyInEditMode = EditorGUILayout.Toggle("Notify in Edit Mode", EventClip.NotifyInEditMode);
+
+                EventClip.Strategy = (EventInvocationStrategy)EditorGUILayout.EnumPopup("Trigger Strategy", EventClip.Strategy);
+
+                if (EventClip.Strategy == EventInvocationStrategy.NormalizedPosition)
+                {
+                    EventClip.TriggerNormalizedPosition = EditorGUILayout.Slider("Trigger Position", EventClip.TriggerNormalizedPosition, 0f, 1f);
+                }
             }
             if (EditorGUI.EndChangeCheck())
             {

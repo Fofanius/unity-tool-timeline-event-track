@@ -2,7 +2,7 @@
   "name" : "com.fofanius.unity-tool.timeline.event-track",
   "displayName": "Fofanius - Timeline - Event Track",
   "description": "An additional track for `Unity Timeline` that allows you to trigger public members of objects during playback.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "unity": "6000.0",
   "dependencies": {
     "com.unity.timeline": "1.8.10"

@@ -11,7 +11,6 @@ Add a new `Event Track`, create an `Event Clip` on it, select the **Target** obj
 - `Event Clip` allows to select only **public** methods with *no parameters* or *one parameter*.
 - **Method Parameter** types are limited to the following: `int`, `float`, `double`, `bool`, `string`, `UnityEngine.Object`, `Vector2`, `Vector3`
 - Currently, there is no support for `Undo/Redo` operations while editing **Target** or **Method** of an `Event Clip`.
-- **Method** is invoked as soon as the playback head reaches *the beginning* of the clip.
 
 ### Usage Demo
 

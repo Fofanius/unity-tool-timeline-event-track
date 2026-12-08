@@ -18,7 +18,7 @@ namespace Fofanius.Tool.Timeline.EventTrack
             var mixer = ScriptPlayable<EventTrackMixer>.Create(graph, inputCount);
             var behaviour = mixer.GetBehaviour();
 
-            behaviour.ClipStartTimes = GetClips().Select(x => x.start).ToArray();
+            behaviour.ClipStartTimes = GetClips().Select(x => new ClipTiming(x.start, x.end)).ToArray();
 
             return mixer;
         }
