@@ -1,4 +1,6 @@
-﻿using UnityEditor.Timeline;
+﻿using UnityEditor;
+using UnityEditor.Timeline;
+using UnityEngine;
 using UnityEngine.Timeline;
 
 namespace Fofanius.Tool.Timeline.EventTrack.Editor
@@ -27,6 +29,24 @@ namespace Fofanius.Tool.Timeline.EventTrack.Editor
             }
 
             return clipOptions;
+        }
+
+        public override void DrawBackground(TimelineClip clip, ClipBackgroundRegion region)
+        {
+            base.DrawBackground(clip, region);
+
+            var eventClip = clip.asset as EventClip;
+            if (!eventClip || eventClip.Strategy != EventInvocationStrategy.NormalizedPosition) return;
+
+            const float handleWidth = 2f;
+            var handleColor = new Color(0.73f, 0.75f, 0.16f);
+
+            var rect = region.position;
+            var space = rect.width - handleWidth;
+            rect.width = handleWidth;
+            rect.x += Mathf.Lerp(0, space, eventClip.TriggerNormalizedPosition);
+
+            EditorGUI.DrawRect(rect, handleColor);
         }
 
         public override void OnClipChanged(TimelineClip clip)

@@ -12,6 +12,8 @@ namespace Fofanius.Tool.Timeline.EventTrack
         public bool NotifyInEditMode = true;
         public MethodSignature MethodSignature;
         public SerializedArguments SerializedArguments;
+        public float TriggerNormalizedPosition;
+        public EventInvocationStrategy Strategy;
 
         public ClipCaps clipCaps => ClipCaps.None;
 
@@ -24,6 +26,8 @@ namespace Fofanius.Tool.Timeline.EventTrack
             behaviour.LogInEditMode = NotifyInEditMode;
             behaviour.MethodSignature = MethodSignature;
             behaviour.SerializedArguments = SerializedArguments;
+            behaviour.TriggerNormalizedPosition = TriggerNormalizedPosition;
+            behaviour.Strategy = Strategy;
 
             return playable;
         }

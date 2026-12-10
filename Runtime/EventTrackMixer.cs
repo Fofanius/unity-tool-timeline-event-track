@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -6,7 +5,7 @@ namespace Fofanius.Tool.Timeline.EventTrack
 {
     public class EventTrackMixer : PlayableBehaviour
     {
-        public double[] ClipStartTimes;
+        public ClipTiming[] ClipStartTimes;
 
         private double _previousTimelineTime;
 
@@ -42,11 +41,17 @@ namespace Fofanius.Tool.Timeline.EventTrack
             _previousTimelineTime = timelineTime;
         }
 
-        private void HandleEventTriggering(EventBehaviour behaviour, double behaviourStartTime, double timelineTime, IExposedPropertyTable resolver)
+        private void HandleEventTriggering(EventBehaviour behaviour, ClipTiming clipTiming, double timelineTime, IExposedPropertyTable resolver)
         {
             if (!behaviour.TriggerInEditMode && !behaviour.LogInEditMode && !Application.isPlaying) return;
 
-            var shouldBeTriggered = _previousTimelineTime < behaviourStartTime && behaviourStartTime <= timelineTime; 
+            var shouldBeTriggered = behaviour.Strategy switch
+            {
+                EventInvocationStrategy.NormalizedPosition => ShouldBeTriggeredByNormalizedPosition(),
+                EventInvocationStrategy.EveryFrame => ShouldBeTriggeredThisTick(),
+                _ => false
+            };
+
             if (!shouldBeTriggered) return;
 
             if (!Application.isPlaying && behaviour.LogInEditMode)
@@ -57,6 +62,19 @@ namespace Fofanius.Tool.Timeline.EventTrack
             if (Application.isPlaying || !Application.isPlaying && behaviour.TriggerInEditMode)
             {
                 behaviour.MethodSignature?.Invoke(behaviour.SerializedArguments, resolver);
+            }
+
+            return;
+
+            bool ShouldBeTriggeredByNormalizedPosition()
+            {
+                var triggerTime = clipTiming.Lerp(behaviour.TriggerNormalizedPosition);
+                return _previousTimelineTime < triggerTime && triggerTime <= timelineTime;
+            }
+
+            bool ShouldBeTriggeredThisTick()
+            {
+                return _previousTimelineTime < timelineTime && clipTiming.Contains(timelineTime);
             }
         }
     }
